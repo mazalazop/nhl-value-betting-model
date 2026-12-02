@@ -5,10 +5,10 @@
   "first_eligible_date": "2026-10-03",
   "last_eligible_date": "2026-11-30",
   "latest_capture_utc": "2026-12-01T01:23:16.566347+00:00",
-  "lag_days_vs_as_of": 0,
-  "as_of_date": "2026-11-30",
+  "lag_days_vs_as_of": 1,
+  "as_of_date": "2026-12-01",
   "excluded_rows_by_reason": {},
-  "archived_pregame_ids_checked": 507,
+  "archived_pregame_ids_checked": 517,
   "recent_dates_without_eligible_pregame_snapshot": [
     "2026-11-20",
     "2026-11-21",
@@ -16,7 +16,8 @@
     "2026-11-23",
     "2026-11-24",
     "2026-11-25",
-    "2026-11-26"
+    "2026-11-26",
+    "2026-12-01"
   ],
   "gap_interpretation": "Unverified missing source, NOT proven picks or losses; some dates may have no NHL games or no eligible bets.",
   "source_run_id": 46543148279,
