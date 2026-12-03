@@ -145,24 +145,24 @@
       "CANONICAL": {
         "POINT": {
           "number": 11,
-          "settled": 8,
-          "wins": 4,
-          "unresolved": 3,
-          "hit_rate": 0.5,
+          "settled": 11,
+          "wins": 5,
+          "unresolved": 0,
+          "hit_rate": 0.4545,
           "hit_rate_wilson95": {
-            "low": 0.2152,
-            "high": 0.7848
+            "low": 0.2127,
+            "high": 0.7199
           },
-          "mean_shots": 1.75,
-          "mean_attempts": 4.25,
-          "failed_with_activity": 1,
-          "failed_with_low_activity": 3,
+          "mean_shots": 2.091,
+          "mean_attempts": 4.273,
+          "failed_with_activity": 2,
+          "failed_with_low_activity": 4,
           "missing_shot_data": 0,
-          "calibrated_n": 8,
-          "brier": 0.257124,
-          "log_loss": 0.708328,
-          "priced_pregame_n": 8,
-          "unit_stake_simulated_roi": -0.2562,
+          "calibrated_n": 11,
+          "brier": 0.260045,
+          "log_loss": 0.713949,
+          "priced_pregame_n": 11,
+          "unit_stake_simulated_roi": -0.3236,
           "sample_warning": "EXPLORATORY_LOW_N"
         },
         "GOAL": {
@@ -270,24 +270,24 @@
       "CANONICAL": {
         "POINT": {
           "number": 53,
-          "settled": 48,
-          "wins": 23,
-          "unresolved": 5,
-          "hit_rate": 0.4792,
+          "settled": 51,
+          "wins": 24,
+          "unresolved": 2,
+          "hit_rate": 0.4706,
           "hit_rate_wilson95": {
-            "low": 0.3447,
-            "high": 0.6167
+            "low": 0.3405,
+            "high": 0.6048
           },
-          "mean_shots": 2.021,
-          "mean_attempts": 4.25,
-          "failed_with_activity": 8,
-          "failed_with_low_activity": 17,
+          "mean_shots": 2.078,
+          "mean_attempts": 4.255,
+          "failed_with_activity": 9,
+          "failed_with_low_activity": 18,
           "missing_shot_data": 0,
-          "calibrated_n": 48,
-          "brier": 0.251127,
-          "log_loss": 0.695956,
-          "priced_pregame_n": 48,
-          "unit_stake_simulated_roi": -0.2554,
+          "calibrated_n": 51,
+          "brier": 0.25211,
+          "log_loss": 0.697896,
+          "priced_pregame_n": 51,
+          "unit_stake_simulated_roi": -0.27,
           "sample_warning": "EXPLORATORY_LOW_N"
         },
         "GOAL": {
@@ -407,24 +407,24 @@
       "CANONICAL": {
         "POINT": {
           "number": 528,
-          "settled": 517,
-          "wins": 298,
-          "unresolved": 11,
-          "hit_rate": 0.5764,
+          "settled": 520,
+          "wins": 299,
+          "unresolved": 8,
+          "hit_rate": 0.575,
           "hit_rate_wilson95": {
-            "low": 0.5334,
-            "high": 0.6183
+            "low": 0.5321,
+            "high": 0.6168
           },
-          "mean_shots": 2.414,
-          "mean_attempts": 5.037,
-          "failed_with_activity": 104,
-          "failed_with_low_activity": 115,
+          "mean_shots": 2.417,
+          "mean_attempts": 5.033,
+          "failed_with_activity": 105,
+          "failed_with_low_activity": 116,
           "missing_shot_data": 0,
-          "calibrated_n": 517,
-          "brier": 0.239425,
-          "log_loss": 0.671969,
-          "priced_pregame_n": 517,
-          "unit_stake_simulated_roi": -0.1186,
+          "calibrated_n": 520,
+          "brier": 0.239589,
+          "log_loss": 0.672298,
+          "priced_pregame_n": 520,
+          "unit_stake_simulated_roi": -0.1208,
           "sample_warning": ""
         },
         "GOAL": {
@@ -544,24 +544,24 @@
       "CANONICAL": {
         "POINT": {
           "number": 416,
-          "settled": 408,
-          "wins": 239,
-          "unresolved": 8,
-          "hit_rate": 0.5858,
+          "settled": 411,
+          "wins": 240,
+          "unresolved": 5,
+          "hit_rate": 0.5839,
           "hit_rate_wilson95": {
-            "low": 0.5374,
-            "high": 0.6326
+            "low": 0.5357,
+            "high": 0.6306
           },
-          "mean_shots": 2.453,
-          "mean_attempts": 5.113,
-          "failed_with_activity": 79,
-          "failed_with_low_activity": 90,
+          "mean_shots": 2.457,
+          "mean_attempts": 5.107,
+          "failed_with_activity": 80,
+          "failed_with_low_activity": 91,
           "missing_shot_data": 0,
-          "calibrated_n": 408,
-          "brier": 0.236793,
-          "log_loss": 0.666612,
-          "priced_pregame_n": 408,
-          "unit_stake_simulated_roi": -0.1117,
+          "calibrated_n": 411,
+          "brier": 0.237019,
+          "log_loss": 0.667067,
+          "priced_pregame_n": 411,
+          "unit_stake_simulated_roi": -0.1146,
           "sample_warning": ""
         },
         "GOAL": {
