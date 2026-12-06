@@ -12,6 +12,7 @@ import os
 from pathlib import Path, PurePosixPath
 import tarfile
 import tempfile
+import time
 from urllib.parse import urlparse
 import requests
 
@@ -80,8 +81,19 @@ class Store:
         return {a['name']: a for a in self.pages(f"releases/{release['id']}/assets")}
 
     def download(self, asset_id):
-        return self.get(f'releases/assets/{asset_id}',
-                        headers={'Accept': 'application/octet-stream'}).content
+        for attempt in range(4):
+            try:
+                return self.get(
+                    f'releases/assets/{asset_id}',
+                    headers={'Accept': 'application/octet-stream'},
+                ).content
+            except requests.HTTPError as error:
+                if attempt == 3 or error.response.status_code not in {429, 500, 502, 503, 504}:
+                    raise
+            except (requests.ConnectionError, requests.Timeout):
+                if attempt == 3:
+                    raise
+            time.sleep(2 ** attempt)
 
     def upload(self, release, name, data):
         existing = self.assets(release).get(name)
