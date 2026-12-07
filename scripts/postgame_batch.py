@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 """Daily idempotent research batch for all available HENACHEL pick snapshots."""
 from __future__ import annotations
-import argparse,datetime,pathlib,re
+import argparse,csv,datetime,pathlib,re
 from postgame_pick_diagnostics import collect
 from postgame_longitudinal import build
 START=datetime.date(2026,10,3)
 HISTORICAL_END=datetime.date(2026,10,16)
 PAT=re.compile(r"^(20\d\d-\d\d-\d\d)(?:-(canonical))?\.csv$")
+def needs_retry(source, result):
+    """Retry unresolved rows and newly appended pregame identities, even if old."""
+    def rows(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+    def identity(row):
+        return (row.get("archive_group"), row.get("market"),
+                row.get("bet_id") or (row.get("id_match"), row.get("id_joueur"),
+                                      row.get("player"), row.get("team")))
+    previous = rows(result)
+    if {identity(x) for x in rows(source)} != {identity(x) for x in previous}:
+        return True
+    return any(x.get("status") not in {"SETTLED", "ABSENT_CONFIRMED"} for x in previous)
+
 def run(inp,out,summary,cutoff,max_age_days=45,refresh_historical=False):
     files=sorted(inp.glob("*.csv"))
     selected=[];skipped=[]
@@ -21,9 +35,10 @@ def run(inp,out,summary,cutoff,max_age_days=45,refresh_historical=False):
         # Archive older pre-17 Oct observations only once on first backfill; avoid
         # re-fetching settled historical games at every daily scheduled run.
         # A manual --refresh-historical can recheck late NHL corrections.
-        if d<=HISTORICAL_END and result.exists() and not refresh_historical:
+        retry = result.exists() and needs_retry(path, result)
+        if d<=HISTORICAL_END and result.exists() and not refresh_historical and not retry:
             skipped.append(path.name+": historical result already archived");continue
-        if result.exists() and (cutoff-d).days>max_age_days:
+        if result.exists() and (cutoff-d).days>max_age_days and not retry and not (refresh_historical and d<=HISTORICAL_END):
             skipped.append(path.name+": frozen older audit");continue
         selected.append((d,path,m.group(2) or ""))
     if not selected and not list(out.glob("????-??-??*-picks.csv")):
