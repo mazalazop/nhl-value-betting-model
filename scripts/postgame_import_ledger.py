@@ -45,9 +45,9 @@ def extract(ledger):
             excluded["not_provably_pregame"]+=1;continue
         if (kickoff-ts).total_seconds()>7*86400:
             excluded["stale_capture"]+=1;continue
-        odds=positive_float(x.get("odds_decimal"),1.40)
+        odds=positive_float(x.get("odds_decimal"),1.01)
         probability=positive_float(x.get("model_probability"),0)
-        if odds is None or probability is None or probability>1:
+        if probability is None or probability>1:
             excluded["bad_price_or_probability"]+=1;continue
         if not all(str(x.get(k,"")).strip() for k in ("bet_id","id_match","id_joueur","player_name","team","bookmaker")):
             excluded["missing_identity"]+=1;continue
@@ -60,13 +60,13 @@ def extract(ledger):
         seen[bet_id]=frozen
         grouped[str(d)].append({
             "date":str(d),"market":market,"player":x["player_name"],
-            "team":x["team"],"odds":str(odds),"signal":"CANONICAL_PREGAME",
+            "team":x["team"],"odds":str(odds) if odds is not None else "","signal":"CANONICAL_PREGAME",
             "archive_group":"CANONICAL","archive_provenance":"PREGAME_CANONICAL_LEDGER",
             "bet_id":bet_id,"bookmaker":x["bookmaker"],
             "id_match":x["id_match"],"id_joueur":x["id_joueur"],
             "model_probability":str(probability),
             "captured_at":ts.isoformat(),"start_time_utc":kickoff.isoformat(),
-            "odds_verified_at_utc":ts.isoformat(),
+            "odds_verified_at_utc":ts.isoformat() if odds is not None else "",
         })
     return grouped,dict(excluded)
 def export(input_csv,outdir):

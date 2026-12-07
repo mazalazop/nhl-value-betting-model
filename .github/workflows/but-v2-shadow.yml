@@ -159,7 +159,9 @@ jobs:
           path: shadow-state
       - name: Append durable backup and verify full remote restoration
         shell: bash
-        run: python scripts/backup_but_v2_state.py backup --state shadow-state | tee backup-receipt.json
+        run: |
+          set -o pipefail
+          python scripts/backup_but_v2_shadow_transport.py --state shadow-state | tee backup-receipt.json
       - uses: actions/upload-artifact@v4
         with:
           name: but-v2-backup-receipt

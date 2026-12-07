@@ -17,7 +17,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from postgame_import_ledger import extract, parse_utc
+from postgame_import_ledger import extract, parse_utc, positive_float
 
 ARTIFACT_PREFIX = "henachel-canonical-history-"
 PRODUCTION_JOB = "Pipeline modèle POINTS"
@@ -81,10 +81,20 @@ def inspect_ledger(source, snapshots, as_of, max_lag_days=3):
         date += dt.timedelta(days=1)
     captured = [parse_utc(row.get("captured_at")) for row in records]
     captured = [value for value in captured if value is not None]
+    all_gaps = []
+    day = dt.date(2026, 10, 3)
+    while day <= as_of:
+        if str(day) not in grouped: all_gaps.append(str(day))
+        day += dt.timedelta(days=1)
+    priced = sum(positive_float(row.get("odds"), 1.40) is not None
+                 for rows in grouped.values() for row in rows)
     health = {
         "status": "FRESH" if lag <= max_lag_days else "STALE",
         "original_rows": len(records),
         "eligible_pregame_picks": len(ids),
+        "roi_eligible_pregame_picks": priced,
+        "roi_ineligible_pregame_picks": len(ids)-priced,
+        "all_dates_without_eligible_pregame_snapshot": all_gaps,
         "first_eligible_date": earliest,
         "last_eligible_date": latest,
         "latest_capture_utc": max(captured).isoformat() if captured else None,

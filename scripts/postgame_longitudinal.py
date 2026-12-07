@@ -85,6 +85,10 @@ def metrics(rows):
     unit_roi=round(sum(win*odd-1 for win,odd in priced)/len(priced),4) if priced else None
     return dict(number=len(rows),settled=len(settled),wins=wins,
                 unresolved=len(rows)-len(settled),
+                absent_confirmed=sum(x["status"]=="ABSENT_CONFIRMED" for x in rows),
+                pending=sum(x["status"]=="GAME_NOT_FINAL" for x in rows),
+                unknown=sum(x["status"] not in {"SETTLED","ABSENT_CONFIRMED","GAME_NOT_FINAL"} for x in rows),
+                roi_excluded_count=len(settled)-len(priced),
                 hit_rate=round(wins/len(settled),4) if settled else None,
                 hit_rate_wilson95=wilson(wins,len(settled)),
                 mean_shots=round(statistics.mean(vshots),3) if vshots else None,
@@ -111,10 +115,14 @@ def write_csv(path,data):
         for r in data:
             flat={k:(json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v) for k,v in r.items()}
             w.writerow(flat)
-def report(rows):
+def report(rows, as_of=None):
     dates=sorted({r["date"] for r in rows})
     if not dates:raise ValueError("No archived postgame audits")
-    current=datetime.date.fromisoformat(dates[-1]);week_start=current-datetime.timedelta(days=6)
+    current=as_of or datetime.date.fromisoformat(dates[-1]);week_start=current-datetime.timedelta(days=6)
+    if current < datetime.date.fromisoformat(dates[-1]): raise ValueError("Report cutoff precedes archived data")
+    week_dates=[str(week_start+datetime.timedelta(days=i)) for i in range(7)]
+    missing_dates=[d for d in week_dates if d not in dates]
+    missing_canonical_dates=[d for d in week_dates if not any(r["date"]==d and r["archive_group"]=="CANONICAL" for r in rows)]
     datasets={
        "last_date":[r for r in rows if r["date"]==dates[-1]],
        "last_7_calendar_days":[r for r in rows if r["date"]>=week_start.isoformat()],
@@ -122,6 +130,10 @@ def report(rows):
        "since_2026_10_17":[r for r in rows if r["date"]>="2026-10-17"],
     }
     summary={"through_date":dates[-1],"archive_dates":dates,"coverage_days":len(dates),
+             "as_of_date":str(current),"week_calendar_dates":week_dates,
+             "week_dates_without_archive":missing_dates,
+             "week_dates_without_canonical":missing_canonical_dates,
+             "week_coverage_note":"Missing dates are unverified, not losses or proof of zero picks.",
              "notes":["Group CLASSEUR and EXTRA never combined for a headline win rate.",
                       "Missing or absent skaters never classified as losers.",
                       "Attempt counts and approximate <=20/40ft distances are NOT xG.",
@@ -133,9 +145,9 @@ def report(rows):
         summary["windows"][period]={g:{market:metrics([r for r in data if r["archive_group"]==g and r["market"]==market])
                                      for market in ["POINT","GOAL"]} for g in ["CLASSEUR","EXTRA","CANONICAL"]}
     return summary,grouping(rows,["date","archive_group","market"]),grouping(rows,["archive_group","market","signal"])
-def build(resultdir,outdir):
+def build(resultdir,outdir,as_of=None):
     rows=load(resultdir.glob("????-??-??*-picks.csv"))
-    summary,daily,signals=report(rows)
+    summary,daily,signals=report(rows,as_of=as_of)
     outdir.mkdir(parents=True,exist_ok=True)
     write_csv(outdir/"daily_metrics.csv",daily)
     write_csv(outdir/"signal_metrics.csv",signals)

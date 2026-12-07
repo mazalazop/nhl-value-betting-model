@@ -112,5 +112,7 @@ def test_undocumented_old_prices_stay_excluded_from_economic_cohort(tmp_path):
     write_csv(source, [record("low", "2026-11-26", "1.35"),
                        record("eligible", "2026-11-27", "1.50")])
     health = restore.inspect_ledger(source, snapshots, dt.date(2026, 11, 27))
-    assert health["eligible_pregame_picks"] == 1
-    assert health["excluded_rows_by_reason"]["bad_price_or_probability"] == 1
+    assert health["eligible_pregame_picks"] == 2
+    assert health["roi_eligible_pregame_picks"] == 1
+    assert health["roi_ineligible_pregame_picks"] == 1
+    assert "2026-11-26" not in health["all_dates_without_eligible_pregame_snapshot"]

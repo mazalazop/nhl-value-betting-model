@@ -50,3 +50,13 @@ def test_cumulative_window_preserves_17_oct_legacy_definition():
     assert summary["windows"]["since_2026_10_03"]["CANONICAL"]["POINT"]["settled"]==2
     assert summary["windows"]["since_2026_10_17"]["CANONICAL"]["POINT"]["settled"]==1
     assert summary["windows"]["since_2026_10_17"]["CANONICAL"]["POINT"]["wins"]==0
+
+def test_old_pending_or_new_identity_is_retried(tmp_path):
+    source=tmp_path/"source.csv"; result=tmp_path/"result.csv"
+    source.write_text("archive_group,market,bet_id\nCANONICAL,POINT,a\n")
+    result.write_text("archive_group,market,bet_id,status\nCANONICAL,POINT,a,GAME_NOT_FINAL\n")
+    assert batch.needs_retry(source,result)
+    result.write_text("archive_group,market,bet_id,status\nCANONICAL,POINT,a,SETTLED\n")
+    assert not batch.needs_retry(source,result)
+    source.write_text("archive_group,market,bet_id\nCANONICAL,POINT,a\nCANONICAL,POINT,b\n")
+    assert batch.needs_retry(source,result)
