@@ -344,7 +344,7 @@
             "high": 0.6537
           },
           "mean_shots": 2.3,
-          "mean_attempts": 4.7,
+          "mean_attempts": 4.717,
           "failed_with_activity": 13,
           "failed_with_low_activity": 15,
           "missing_shot_data": 0,
@@ -505,7 +505,7 @@
             "high": 0.6188
           },
           "mean_shots": 2.425,
-          "mean_attempts": 5.034,
+          "mean_attempts": 5.036,
           "failed_with_activity": 115,
           "failed_with_low_activity": 121,
           "missing_shot_data": 0,
@@ -666,7 +666,7 @@
             "high": 0.6321
           },
           "mean_shots": 2.463,
-          "mean_attempts": 5.102,
+          "mean_attempts": 5.104,
           "failed_with_activity": 90,
           "failed_with_low_activity": 96,
           "missing_shot_data": 0,
