@@ -78,7 +78,7 @@ def test_canonical_import_validates_pregame_identity_and_prices():
     assert out["2026-10-17"][0]["archive_provenance"]=="PREGAME_CANONICAL_LEDGER"
     assert out["2026-10-17"][0]["model_probability"]=="0.7"
     for reason,bad in [("not_provably_pregame",dict(base,captured_at="2026-10-17T19:05:00Z")),
-                       ("bad_price_or_probability",dict(base,odds_decimal="1.35")),
+                       ("bad_price_or_probability",dict(base,model_probability="1.35")),
                        ("not_recommended",dict(base,recommended_flag="0"))]:
         out,why=ledger.extract([bad])
         assert not out
@@ -175,3 +175,29 @@ def test_collector_preserves_previous_results_and_partial_pbp(tmp_path,monkeypat
     diagnostics.collect('2026-10-17',path,out)
     with (out/'2026-10-17-picks.csv').open() as f:row=list(csv.DictReader(f))[0]
     assert row['attempts_pbp']=='1' and row['close_20ft_proxy']==''
+
+def test_low_or_missing_price_retained_but_excluded_from_roi():
+    base=dict(date_match="2026-10-17",market="player_points",stat="points",threshold="1",
+              recommended_flag="1",captured_at="2026-10-17T15:00:00Z",
+              start_time_utc="2026-10-17T19:00:00Z",model_probability=".7",
+              id_match="2026020011",id_joueur="100",player_name="Example Player",team="NJD",bookmaker="Unibet")
+    groups,excluded=ledger.extract([dict(base,bet_id="a",odds_decimal="1.35"),
+                                   dict(base,bet_id="b",odds_decimal=""),
+                                   dict(base,bet_id="c",odds_decimal="1.40")])
+    rows=[dict(x,status="SETTLED",official_win="1") for x in groups["2026-10-17"]]
+    result=longitudinal.metrics(rows)
+    assert result["settled"]==3 and result["calibrated_n"]==3
+    assert result["priced_pregame_n"]==1 and result["roi_excluded_count"]==2
+    assert result["unit_stake_simulated_roi"]==pytest.approx(.4)
+
+def test_calendar_window_exposes_stale_archive_and_unresolved():
+    import datetime
+    rows=[dict(date="2026-10-17",archive_group="CANONICAL",market="POINT",
+               status=s,official_win="",player=str(i),team="OTT")
+          for i,s in enumerate(["GAME_NOT_FINAL","ABSENT_CONFIRMED","NO_ICE_TIME"])]
+    summary,_,_=longitudinal.report(rows,datetime.date(2026,10,20))
+    assert summary["through_date"]=="2026-10-17"
+    assert len(summary["week_dates_without_canonical"])==6
+    m=summary["windows"]["last_7_calendar_days"]["CANONICAL"]["POINT"]
+    assert m["pending"]==m["absent_confirmed"]==m["unknown"]==1
+    assert m["settled"]==0
