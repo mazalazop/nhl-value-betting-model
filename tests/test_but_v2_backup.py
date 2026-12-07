@@ -111,3 +111,28 @@ def test_direct_release_discovery_checks_identity_and_receipt_hash():
     assert store.by_release_id(12)['workflow_run_id']=='1'
     with pytest.raises(ValueError,match='checksum'):
         store.by_release_id(12,'wrong-receipt-hash')
+
+
+def test_shadow_transport_retries_transient_but_not_integrity_or_permanent_errors(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import backup_but_v2_shadow_transport as transport
+    import requests
+    calls=[]
+    def transient(self, asset_id):
+        calls.append(asset_id)
+        if len(calls)==1:
+            response=requests.Response();response.status_code=503
+            raise requests.HTTPError(response=response)
+        return b"verified-by-caller"
+    monkeypatch.setattr(transport.Store,"download",transient)
+    monkeypatch.setattr(transport.time,"sleep",lambda _:None)
+    store=transport.RetryStore(None,"owner/repo")
+    assert store.download(42)==b"verified-by-caller"
+    assert calls==[42,42]
+    def permanent(self, asset_id):
+        calls.append(asset_id)
+        response=requests.Response();response.status_code=404
+        raise requests.HTTPError(response=response)
+    monkeypatch.setattr(transport.Store,"download",permanent)
+    with pytest.raises(requests.HTTPError):store.download(99)
+    assert calls.count(99)==1
