@@ -3,7 +3,8 @@
 import argparse,json,subprocess
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from backup_but_v2_state import authenticated_store, restore, compact_verified_state
+from backup_but_v2_state import restore, compact_verified_state
+from backup_but_v2_shadow_transport import authenticated_store
 from pathlib import Path
 
 REPO='mazalazop/nhl-value-betting-model'
