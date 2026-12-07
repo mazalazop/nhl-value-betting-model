@@ -1,15 +1,16 @@
 {
   "status": "FRESH",
-  "original_rows": 559,
-  "eligible_pregame_picks": 559,
-  "first_eligible_date": "2026-10-03",
-  "last_eligible_date": "2026-12-05",
-  "latest_capture_utc": "2026-12-05T20:36:17.413570+00:00",
-  "lag_days_vs_as_of": 0,
-  "as_of_date": "2026-12-05",
-  "excluded_rows_by_reason": {},
-  "archived_pregame_ids_checked": 559,
-  "recent_dates_without_eligible_pregame_snapshot": [
+  "original_rows": 569,
+  "eligible_pregame_picks": 569,
+  "roi_eligible_pregame_picks": 569,
+  "roi_ineligible_pregame_picks": 0,
+  "all_dates_without_eligible_pregame_snapshot": [
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-15",
+    "2026-11-01",
+    "2026-11-20",
+    "2026-11-21",
     "2026-11-22",
     "2026-11-23",
     "2026-11-24",
@@ -17,11 +18,25 @@
     "2026-11-26",
     "2026-12-01"
   ],
+  "first_eligible_date": "2026-10-03",
+  "last_eligible_date": "2026-12-06",
+  "latest_capture_utc": "2026-12-06T20:34:40.277205+00:00",
+  "lag_days_vs_as_of": 0,
+  "as_of_date": "2026-12-06",
+  "excluded_rows_by_reason": {},
+  "archived_pregame_ids_checked": 559,
+  "recent_dates_without_eligible_pregame_snapshot": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-12-01"
+  ],
   "gap_interpretation": "Unverified missing source, NOT proven picks or losses; some dates may have no NHL games or no eligible bets.",
-  "source_run_id": 47559701643,
-  "artifact_id": 15955410722,
-  "artifact_created_at_utc": "2026-12-05T21:49:19Z",
-  "ledger_sha256": "9f70ef031bcf74bcd412993b8a294addc7320afac6ec70b6b048bf420f690cea",
+  "source_run_id": 47691585045,
+  "artifact_id": 16011211331,
+  "artifact_created_at_utc": "2026-12-06T21:43:47Z",
+  "ledger_sha256": "c942a7daf2969cabd50bfbfcc6ab6237607d7b748c6cd34304fbd6b516fc9bc6",
   "prospective_archive_available": true,
-  "prospective_archive_sha256": "3665f4a5a3c282b9fa8bd80d4b19640b63f871e511433c5d7caf985b44fcdb5a"
+  "prospective_archive_sha256": "355eb2cdb03d77a911dac6808ab5737f66a4462f108df342aa1c45fdf3e46d20"
 }
