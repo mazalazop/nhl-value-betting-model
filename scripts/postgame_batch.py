@@ -45,7 +45,7 @@ def run(inp,out,summary,cutoff,max_age_days=45,refresh_historical=False):
         print("No source snapshots/results yet: no claims, no empty artifact");return None
     for d,path,source in selected:
         collect(str(d),path,out,source)
-    result=build(out,summary)
+    result=build(out,summary,cutoff)
     print(f"DAILY_AUDIT: processed={len(selected)} archived dates={len(result['archive_dates'])}")
     return result
 def main():
