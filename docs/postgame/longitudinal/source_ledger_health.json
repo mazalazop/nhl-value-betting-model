@@ -1,8 +1,8 @@
 {
   "status": "FRESH",
-  "original_rows": 595,
-  "eligible_pregame_picks": 595,
-  "roi_eligible_pregame_picks": 595,
+  "original_rows": 605,
+  "eligible_pregame_picks": 605,
+  "roi_eligible_pregame_picks": 605,
   "roi_ineligible_pregame_picks": 0,
   "all_dates_without_eligible_pregame_snapshot": [
     "2026-10-06",
@@ -21,9 +21,9 @@
     "2026-12-10"
   ],
   "first_eligible_date": "2026-10-03",
-  "last_eligible_date": "2026-12-08",
-  "latest_capture_utc": "2026-12-09T00:58:41.150201+00:00",
-  "lag_days_vs_as_of": 2,
+  "last_eligible_date": "2026-12-11",
+  "latest_capture_utc": "2026-12-11T06:47:46.572103+00:00",
+  "lag_days_vs_as_of": -1,
   "as_of_date": "2026-12-10",
   "excluded_rows_by_reason": {},
   "archived_pregame_ids_checked": 595,
@@ -33,10 +33,10 @@
     "2026-12-10"
   ],
   "gap_interpretation": "Unverified missing source, NOT proven picks or losses; some dates may have no NHL games or no eligible bets.",
-  "source_run_id": 48450354378,
-  "artifact_id": 16365041647,
-  "artifact_created_at_utc": "2026-12-10T03:58:04Z",
-  "ledger_sha256": "126a102f69f85244f47be6dfe1747ccdb4cef902ee5b03486f01a79249991b60",
+  "source_run_id": 48714615294,
+  "artifact_id": 16493174905,
+  "artifact_created_at_utc": "2026-12-11T06:49:27Z",
+  "ledger_sha256": "080e9e3d8af371b6d581138c88654d8fbdda3b20684f860e21b14fa760de8a69",
   "prospective_archive_available": true,
-  "prospective_archive_sha256": "3ff344011a6ae6ddd7dfba286c9584b8d2dd3a8998a113f583790982f442fb47"
+  "prospective_archive_sha256": "9f9f80d43d6d4124544cc32f8933caf134d112d3b58c69850866b675760f86f1"
 }
