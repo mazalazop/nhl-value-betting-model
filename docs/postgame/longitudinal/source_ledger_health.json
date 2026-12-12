@@ -23,10 +23,10 @@
   "first_eligible_date": "2026-10-03",
   "last_eligible_date": "2026-12-11",
   "latest_capture_utc": "2026-12-11T06:47:46.572103+00:00",
-  "lag_days_vs_as_of": -1,
-  "as_of_date": "2026-12-10",
+  "lag_days_vs_as_of": 0,
+  "as_of_date": "2026-12-11",
   "excluded_rows_by_reason": {},
-  "archived_pregame_ids_checked": 595,
+  "archived_pregame_ids_checked": 605,
   "recent_dates_without_eligible_pregame_snapshot": [
     "2026-12-01",
     "2026-12-09",

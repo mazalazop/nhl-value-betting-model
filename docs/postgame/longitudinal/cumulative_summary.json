@@ -1,5 +1,5 @@
 {
-  "through_date": "2026-12-08",
+  "through_date": "2026-12-11",
   "archive_dates": [
     "2026-10-03",
     "2026-10-04",
@@ -55,18 +55,19 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-11"
   ],
-  "coverage_days": 55,
-  "as_of_date": "2026-12-10",
+  "coverage_days": 56,
+  "as_of_date": "2026-12-11",
   "week_calendar_dates": [
-    "2026-12-04",
     "2026-12-05",
     "2026-12-06",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
   ],
   "week_dates_without_archive": [
     "2026-12-09",
@@ -185,29 +186,26 @@
       },
       "CANONICAL": {
         "POINT": {
-          "number": 16,
-          "settled": 16,
-          "wins": 8,
-          "unresolved": 0,
+          "number": 10,
+          "settled": 0,
+          "wins": 0,
+          "unresolved": 10,
           "absent_confirmed": 0,
-          "pending": 0,
+          "pending": 10,
           "unknown": 0,
           "roi_excluded_count": 0,
-          "hit_rate": 0.5,
-          "hit_rate_wilson95": {
-            "low": 0.28,
-            "high": 0.72
-          },
-          "mean_shots": 2.375,
-          "mean_attempts": 4.0,
-          "failed_with_activity": 1,
-          "failed_with_low_activity": 7,
+          "hit_rate": null,
+          "hit_rate_wilson95": null,
+          "mean_shots": null,
+          "mean_attempts": null,
+          "failed_with_activity": 0,
+          "failed_with_low_activity": 0,
           "missing_shot_data": 0,
-          "calibrated_n": 16,
-          "brier": 0.268922,
-          "log_loss": 0.732469,
-          "priced_pregame_n": 16,
-          "unit_stake_simulated_roi": -0.2762,
+          "calibrated_n": 0,
+          "brier": null,
+          "log_loss": null,
+          "priced_pregame_n": 0,
+          "unit_stake_simulated_roi": null,
           "sample_warning": "EXPLORATORY_LOW_N"
         },
         "GOAL": {
@@ -334,29 +332,29 @@
       },
       "CANONICAL": {
         "POINT": {
-          "number": 57,
-          "settled": 56,
-          "wins": 33,
-          "unresolved": 1,
+          "number": 56,
+          "settled": 45,
+          "wins": 26,
+          "unresolved": 11,
           "absent_confirmed": 0,
-          "pending": 0,
+          "pending": 10,
           "unknown": 1,
           "roi_excluded_count": 0,
-          "hit_rate": 0.5893,
+          "hit_rate": 0.5778,
           "hit_rate_wilson95": {
-            "low": 0.4588,
-            "high": 0.7083
+            "low": 0.433,
+            "high": 0.7103
           },
-          "mean_shots": 2.446,
-          "mean_attempts": 4.821,
-          "failed_with_activity": 11,
-          "failed_with_low_activity": 12,
+          "mean_shots": 2.378,
+          "mean_attempts": 4.889,
+          "failed_with_activity": 8,
+          "failed_with_low_activity": 11,
           "missing_shot_data": 0,
-          "calibrated_n": 56,
-          "brier": 0.25462,
-          "log_loss": 0.702815,
-          "priced_pregame_n": 56,
-          "unit_stake_simulated_roi": -0.0945,
+          "calibrated_n": 45,
+          "brier": 0.261992,
+          "log_loss": 0.717864,
+          "priced_pregame_n": 45,
+          "unit_stake_simulated_roi": -0.1016,
           "sample_warning": "EXPLORATORY_LOW_N"
         },
         "GOAL": {
@@ -495,12 +493,12 @@
       },
       "CANONICAL": {
         "POINT": {
-          "number": 595,
+          "number": 605,
           "settled": 586,
           "wins": 340,
-          "unresolved": 9,
+          "unresolved": 19,
           "absent_confirmed": 1,
-          "pending": 0,
+          "pending": 10,
           "unknown": 8,
           "roi_excluded_count": 0,
           "hit_rate": 0.5802,
@@ -656,12 +654,12 @@
       },
       "CANONICAL": {
         "POINT": {
-          "number": 483,
+          "number": 493,
           "settled": 477,
           "wins": 281,
-          "unresolved": 6,
+          "unresolved": 16,
           "absent_confirmed": 1,
-          "pending": 0,
+          "pending": 10,
           "unknown": 5,
           "roi_excluded_count": 0,
           "hit_rate": 0.5891,
