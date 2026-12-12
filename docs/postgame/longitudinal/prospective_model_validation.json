@@ -6,92 +6,92 @@
   "unverified_absences_never_counted_as_losses": true,
   "issues": {
     "conflicting_official_identity_count": 8,
-    "unique_pregame_picks": 26304,
-    "unique_final_outcomes": 10221
+    "unique_pregame_picks": 27492,
+    "unique_final_outcomes": 10327
   },
   "markets": {
     "POINT": {
-      "unique_pregame": 13152,
-      "distinct_dates": 45,
-      "newest_capture_day": "2026-12-11",
-      "settled": 10219,
-      "unresolved": 2933,
-      "games_with_final_outcomes": 286,
-      "observed_participation_fraction": 0.787895,
+      "unique_pregame": 13746,
+      "distinct_dates": 46,
+      "newest_capture_day": "2026-12-12",
+      "settled": 10325,
+      "unresolved": 3421,
+      "games_with_final_outcomes": 289,
+      "observed_participation_fraction": 0.787627,
       "outcomes": {
-        "1": 3600,
-        "0": 6619
+        "1": 3632,
+        "0": 6693
       },
       "probabilities": {
         "model": {
-          "n": 10219,
-          "game_dates": 44,
-          "hit_rate": 0.352285,
-          "mean_probability": 0.35382,
-          "brier": 0.201906,
-          "log_loss": 0.59053
+          "n": 10325,
+          "game_dates": 45,
+          "hit_rate": 0.351768,
+          "mean_probability": 0.353843,
+          "brier": 0.201698,
+          "log_loss": 0.59011
         }
       }
     },
     "GOAL": {
-      "unique_pregame": 13152,
-      "distinct_dates": 45,
-      "newest_capture_day": "2026-12-11",
-      "settled": 10219,
-      "unresolved": 2933,
-      "games_with_final_outcomes": 286,
-      "observed_participation_fraction": 0.787895,
+      "unique_pregame": 13746,
+      "distinct_dates": 46,
+      "newest_capture_day": "2026-12-12",
+      "settled": 10325,
+      "unresolved": 3421,
+      "games_with_final_outcomes": 289,
+      "observed_participation_fraction": 0.787627,
       "outcomes": {
-        "1": 1580,
-        "0": 8639
+        "1": 1595,
+        "0": 8730
       },
       "probabilities": {
         "model": {
-          "n": 10219,
-          "game_dates": 44,
-          "hit_rate": 0.154614,
-          "mean_probability": 0.152229,
-          "brier": 0.122225,
-          "log_loss": 0.39867
+          "n": 10325,
+          "game_dates": 45,
+          "hit_rate": 0.154479,
+          "mean_probability": 0.152241,
+          "brier": 0.122039,
+          "log_loss": 0.398128
         },
         "frozen_probability": {
-          "n": 10219,
-          "game_dates": 44,
-          "hit_rate": 0.154614,
-          "mean_probability": 0.137743,
-          "brier": 0.123615,
-          "log_loss": 0.403609
+          "n": 10325,
+          "game_dates": 45,
+          "hit_rate": 0.154479,
+          "mean_probability": 0.137765,
+          "brier": 0.123456,
+          "log_loss": 0.403106
         },
         "player_smoothed_probability": {
-          "n": 10219,
-          "game_dates": 44,
-          "hit_rate": 0.154614,
-          "mean_probability": 0.154652,
-          "brier": 0.125287,
-          "log_loss": 0.41076
+          "n": 10325,
+          "game_dates": 45,
+          "hit_rate": 0.154479,
+          "mean_probability": 0.15462,
+          "brier": 0.125173,
+          "log_loss": 0.410441
         }
       },
       "paired_comparisons": {
         "frozen_probability": {
-          "paired_n": 10219,
-          "dates": 44,
-          "delta_log_loss": -0.004939,
-          "delta_brier": -0.00139,
+          "paired_n": 10325,
+          "dates": 45,
+          "delta_log_loss": -0.004978,
+          "delta_brier": -0.001418,
           "ci_family_adjusted95": [
-            -0.006485,
-            -0.003369
+            -0.006511,
+            -0.003391
           ],
           "bootstrap_unit": "circular 7 observed NHL dates",
           "superiority_certified_on_this_observational_subset": true
         },
         "player_smoothed_probability": {
-          "paired_n": 10219,
-          "dates": 44,
-          "delta_log_loss": -0.012089,
-          "delta_brier": -0.003062,
+          "paired_n": 10325,
+          "dates": 45,
+          "delta_log_loss": -0.012313,
+          "delta_brier": -0.003134,
           "ci_family_adjusted95": [
-            -0.015345,
-            -0.008693
+            -0.015592,
+            -0.008914
           ],
           "bootstrap_unit": "circular 7 observed NHL dates",
           "superiority_certified_on_this_observational_subset": true
