@@ -2,7 +2,7 @@
   "status": "RESEARCH_ONLY_NO_PRODUCTION_MODEL_CHANGE",
   "through_date": "2026-12-12",
   "eligible_pregame_point_picks": 615,
-  "outcomes_settled": 600,
+  "outcomes_settled": 605,
   "dates_observed": 57,
   "rejections": {},
   "precision_target": 0.8,
@@ -13,16 +13,16 @@
     "all_pregame": {
       "descriptive_full_history_not_out_of_sample": {
         "selected": 615,
-        "settled": 600,
-        "unresolved": 15,
-        "wins": 352,
-        "hit_rate": 0.586667,
+        "settled": 605,
+        "unresolved": 10,
+        "wins": 355,
+        "hit_rate": 0.586777,
         "wilson95": {
-          "low": 0.546834,
-          "high": 0.625396
+          "low": 0.547111,
+          "high": 0.625347
         },
-        "unit_stake_simulated_roi": -0.10335,
-        "brier": 0.239729
+        "unit_stake_simulated_roi": -0.103438,
+        "brier": 0.239837
       },
       "walk_forward_conservative_gate": {
         "evaluation_days": 43,
@@ -2109,16 +2109,16 @@
   "model_edge_economic_diagnostic_retrospective_only": {
     "all_frozen_pregame": {
       "selected": 615,
-      "settled": 600,
-      "unresolved": 15,
-      "wins": 352,
-      "hit_rate": 0.586667,
+      "settled": 605,
+      "unresolved": 10,
+      "wins": 355,
+      "hit_rate": 0.586777,
       "wilson95": {
-        "low": 0.546834,
-        "high": 0.625396
+        "low": 0.547111,
+        "high": 0.625347
       },
-      "unit_stake_simulated_roi": -0.10335,
-      "brier": 0.239729
+      "unit_stake_simulated_roi": -0.103438,
+      "brier": 0.239837
     },
     "model_ev_nonnegative": {
       "selected": 83,
@@ -2148,16 +2148,16 @@
     },
     "model_ev_negative": {
       "selected": 532,
-      "settled": 518,
-      "unresolved": 14,
-      "wins": 307,
-      "hit_rate": 0.592664,
+      "settled": 523,
+      "unresolved": 9,
+      "wins": 310,
+      "hit_rate": 0.592734,
       "wilson95": {
-        "low": 0.54982,
-        "high": 0.634144
+        "low": 0.550097,
+        "high": 0.634019
       },
-      "unit_stake_simulated_roi": -0.1011,
-      "brier": 0.237784
+      "unit_stake_simulated_roi": -0.101224,
+      "brier": 0.237929
     }
   },
   "betting_promotion_authorized": false,

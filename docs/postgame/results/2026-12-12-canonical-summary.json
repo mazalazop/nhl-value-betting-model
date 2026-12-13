@@ -35,9 +35,9 @@
     "CANONICAL": {
       "POINT": {
         "original": 10,
-        "settled": 5,
-        "wins": 4,
-        "unresolved": 5
+        "settled": 10,
+        "wins": 7,
+        "unresolved": 0
       },
       "GOAL": {
         "original": 0,
