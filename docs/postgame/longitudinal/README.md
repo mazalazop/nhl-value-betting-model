@@ -1,6 +1,6 @@
 # HENACHEL – apprentissage longitudinal post-match
 
-Dates couvertes : 61 (jusqu'au 2026-12-18).
+Dates couvertes : 62 (jusqu'au 2026-12-19).
 
 Les observations avec moins de 100 matchs sont exploratoires. Il n'y a pas de coefficient modifié.
 
