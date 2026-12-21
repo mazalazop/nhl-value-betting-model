@@ -1,9 +1,9 @@
 {
   "status": "RESEARCH_ONLY_NO_PRODUCTION_MODEL_CHANGE",
-  "through_date": "2026-12-19",
-  "eligible_pregame_point_picks": 668,
-  "outcomes_settled": 657,
-  "dates_observed": 62,
+  "through_date": "2026-12-20",
+  "eligible_pregame_point_picks": 679,
+  "outcomes_settled": 668,
+  "dates_observed": 63,
   "rejections": {},
   "precision_target": 0.8,
   "minimum_prior_settled": 60,
@@ -12,22 +12,22 @@
   "rules": {
     "all_pregame": {
       "descriptive_full_history_not_out_of_sample": {
-        "selected": 668,
-        "settled": 657,
+        "selected": 679,
+        "settled": 668,
         "unresolved": 11,
-        "wins": 384,
-        "hit_rate": 0.584475,
+        "wins": 389,
+        "hit_rate": 0.582335,
         "wilson95": {
-          "low": 0.546406,
-          "high": 0.621561
+          "low": 0.544569,
+          "high": 0.61916
         },
-        "unit_stake_simulated_roi": -0.108189,
-        "brier": 0.24053
+        "unit_stake_simulated_roi": -0.111751,
+        "brier": 0.24127
       },
       "walk_forward_conservative_gate": {
-        "evaluation_days": 48,
+        "evaluation_days": 49,
         "active_days": 0,
-        "abstained_days": 48,
+        "abstained_days": 49,
         "approved_releases": {
           "selected": 0,
           "settled": 0,
@@ -470,28 +470,37 @@
             "approved_before_game": false,
             "candidate_count": 11,
             "released_count": 0
+          },
+          {
+            "date": "2026-12-20",
+            "prior_n": 657,
+            "prior_wins": 384,
+            "prior_wilson_lower95": 0.546406,
+            "approved_before_game": false,
+            "candidate_count": 11,
+            "released_count": 0
           }
         ]
       }
     },
     "point_probability_ge_065": {
       "descriptive_full_history_not_out_of_sample": {
-        "selected": 154,
-        "settled": 153,
+        "selected": 159,
+        "settled": 158,
         "unresolved": 1,
-        "wins": 97,
-        "hit_rate": 0.633987,
+        "wins": 99,
+        "hit_rate": 0.626582,
         "wilson95": {
-          "low": 0.555244,
-          "high": 0.706167
+          "low": 0.548993,
+          "high": 0.698162
         },
-        "unit_stake_simulated_roi": -0.079346,
-        "brier": 0.233426
+        "unit_stake_simulated_roi": -0.08943,
+        "brier": 0.23565
       },
       "walk_forward_conservative_gate": {
-        "evaluation_days": 48,
+        "evaluation_days": 49,
         "active_days": 0,
-        "abstained_days": 48,
+        "abstained_days": 49,
         "approved_releases": {
           "selected": 0,
           "settled": 0,
@@ -934,6 +943,15 @@
             "approved_before_game": false,
             "candidate_count": 1,
             "released_count": 0
+          },
+          {
+            "date": "2026-12-20",
+            "prior_n": 153,
+            "prior_wins": 97,
+            "prior_wilson_lower95": 0.555244,
+            "approved_before_game": false,
+            "candidate_count": 5,
+            "released_count": 0
           }
         ]
       }
@@ -953,9 +971,9 @@
         "brier": 0.17161
       },
       "walk_forward_conservative_gate": {
-        "evaluation_days": 48,
+        "evaluation_days": 49,
         "active_days": 0,
-        "abstained_days": 48,
+        "abstained_days": 49,
         "approved_releases": {
           "selected": 0,
           "settled": 0,
@@ -1398,28 +1416,37 @@
             "approved_before_game": false,
             "candidate_count": 1,
             "released_count": 0
+          },
+          {
+            "date": "2026-12-20",
+            "prior_n": 14,
+            "prior_wins": 11,
+            "prior_wilson_lower95": 0.524103,
+            "approved_before_game": false,
+            "candidate_count": 0,
+            "released_count": 0
           }
         ]
       }
     },
     "point_probability_ge_065_and_odds_le_150": {
       "descriptive_full_history_not_out_of_sample": {
-        "selected": 129,
-        "settled": 129,
+        "selected": 132,
+        "settled": 132,
         "unresolved": 0,
-        "wins": 85,
-        "hit_rate": 0.658915,
+        "wins": 86,
+        "hit_rate": 0.651515,
         "wilson95": {
-          "low": 0.57357,
-          "high": 0.735069
+          "low": 0.566986,
+          "high": 0.727475
         },
-        "unit_stake_simulated_roi": -0.051318,
-        "brier": 0.224087
+        "unit_stake_simulated_roi": -0.062273,
+        "brier": 0.226368
       },
       "walk_forward_conservative_gate": {
-        "evaluation_days": 48,
+        "evaluation_days": 49,
         "active_days": 0,
-        "abstained_days": 48,
+        "abstained_days": 49,
         "approved_releases": {
           "selected": 0,
           "settled": 0,
@@ -1862,28 +1889,37 @@
             "approved_before_game": false,
             "candidate_count": 1,
             "released_count": 0
+          },
+          {
+            "date": "2026-12-20",
+            "prior_n": 129,
+            "prior_wins": 85,
+            "prior_wilson_lower95": 0.57357,
+            "approved_before_game": false,
+            "candidate_count": 3,
+            "released_count": 0
           }
         ]
       }
     },
     "top_one_by_probability_per_day": {
       "descriptive_full_history_not_out_of_sample": {
-        "selected": 62,
-        "settled": 60,
+        "selected": 63,
+        "settled": 61,
         "unresolved": 2,
-        "wins": 43,
-        "hit_rate": 0.716667,
+        "wins": 44,
+        "hit_rate": 0.721311,
         "wilson95": {
-          "low": 0.592325,
-          "high": 0.814933
+          "low": 0.598283,
+          "high": 0.818116
         },
-        "unit_stake_simulated_roi": 0.044667,
-        "brier": 0.20473
+        "unit_stake_simulated_roi": 0.050492,
+        "brier": 0.202895
       },
       "walk_forward_conservative_gate": {
-        "evaluation_days": 48,
+        "evaluation_days": 49,
         "active_days": 0,
-        "abstained_days": 48,
+        "abstained_days": 49,
         "approved_releases": {
           "selected": 0,
           "settled": 0,
@@ -2326,6 +2362,15 @@
             "approved_before_game": false,
             "candidate_count": 1,
             "released_count": 0
+          },
+          {
+            "date": "2026-12-20",
+            "prior_n": 60,
+            "prior_wins": 43,
+            "prior_wilson_lower95": 0.592325,
+            "approved_before_game": false,
+            "candidate_count": 1,
+            "released_count": 0
           }
         ]
       }
@@ -2333,56 +2378,56 @@
   },
   "model_edge_economic_diagnostic_retrospective_only": {
     "all_frozen_pregame": {
-      "selected": 668,
-      "settled": 657,
+      "selected": 679,
+      "settled": 668,
       "unresolved": 11,
-      "wins": 384,
-      "hit_rate": 0.584475,
+      "wins": 389,
+      "hit_rate": 0.582335,
       "wilson95": {
-        "low": 0.546406,
-        "high": 0.621561
+        "low": 0.544569,
+        "high": 0.61916
       },
-      "unit_stake_simulated_roi": -0.108189,
-      "brier": 0.24053
+      "unit_stake_simulated_roi": -0.111751,
+      "brier": 0.24127
     },
     "model_ev_nonnegative": {
-      "selected": 91,
-      "settled": 90,
+      "selected": 94,
+      "settled": 93,
       "unresolved": 1,
-      "wins": 50,
-      "hit_rate": 0.555556,
+      "wins": 51,
+      "hit_rate": 0.548387,
       "wilson95": {
-        "low": 0.452717,
-        "high": 0.653845
+        "low": 0.447331,
+        "high": 0.645604
       },
-      "unit_stake_simulated_roi": -0.111778,
-      "brier": 0.249699
+      "unit_stake_simulated_roi": -0.123118,
+      "brier": 0.251608
     },
     "model_ev_at_least_5pct": {
-      "selected": 30,
-      "settled": 29,
+      "selected": 31,
+      "settled": 30,
       "unresolved": 1,
-      "wins": 12,
-      "hit_rate": 0.413793,
+      "wins": 13,
+      "hit_rate": 0.433333,
       "wilson95": {
-        "low": 0.255129,
-        "high": 0.592625
+        "low": 0.273772,
+        "high": 0.60803
       },
-      "unit_stake_simulated_roi": -0.291379,
-      "brier": 0.285024
+      "unit_stake_simulated_roi": -0.261333,
+      "brier": 0.279352
     },
     "model_ev_negative": {
-      "selected": 577,
-      "settled": 567,
+      "selected": 585,
+      "settled": 575,
       "unresolved": 10,
-      "wins": 334,
-      "hit_rate": 0.589065,
+      "wins": 338,
+      "hit_rate": 0.587826,
       "wilson95": {
-        "low": 0.5481,
-        "high": 0.628832
+        "low": 0.547139,
+        "high": 0.627347
       },
-      "unit_stake_simulated_roi": -0.107619,
-      "brier": 0.239074
+      "unit_stake_simulated_roi": -0.109913,
+      "brier": 0.239599
     }
   },
   "betting_promotion_authorized": false,
