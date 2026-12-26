@@ -68,23 +68,25 @@
     "2026-12-22"
   ],
   "coverage_days": 65,
-  "as_of_date": "2026-12-24",
+  "as_of_date": "2026-12-25",
   "week_calendar_dates": [
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
   "week_dates_without_archive": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
   "week_dates_without_canonical": [
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
   "week_coverage_note": "Missing dates are unverified, not losses or proof of zero picks.",
   "notes": [
@@ -344,29 +346,29 @@
       },
       "CANONICAL": {
         "POINT": {
-          "number": 54,
-          "settled": 52,
-          "wins": 34,
+          "number": 43,
+          "settled": 41,
+          "wins": 26,
           "unresolved": 2,
           "absent_confirmed": 0,
           "pending": 0,
           "unknown": 2,
           "roi_excluded_count": 0,
-          "hit_rate": 0.6538,
+          "hit_rate": 0.6341,
           "hit_rate_wilson95": {
-            "low": 0.518,
-            "high": 0.7685
+            "low": 0.4812,
+            "high": 0.7641
           },
-          "mean_shots": 2.808,
-          "mean_attempts": 5.75,
-          "failed_with_activity": 9,
+          "mean_shots": 2.732,
+          "mean_attempts": 5.61,
+          "failed_with_activity": 6,
           "failed_with_low_activity": 9,
           "missing_shot_data": 0,
-          "calibrated_n": 52,
-          "brier": 0.229034,
-          "log_loss": 0.650442,
-          "priced_pregame_n": 52,
-          "unit_stake_simulated_roi": -0.0288,
+          "calibrated_n": 41,
+          "brier": 0.233198,
+          "log_loss": 0.658618,
+          "priced_pregame_n": 41,
+          "unit_stake_simulated_roi": -0.0593,
           "sample_warning": "EXPLORATORY_LOW_N"
         },
         "GOAL": {
