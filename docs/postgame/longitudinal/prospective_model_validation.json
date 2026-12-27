@@ -6,16 +6,16 @@
   "unverified_absences_never_counted_as_losses": true,
   "issues": {
     "conflicting_official_identity_count": 9,
-    "unique_pregame_picks": 31688,
+    "unique_pregame_picks": 32676,
     "unique_final_outcomes": 12485
   },
   "markets": {
     "POINT": {
-      "unique_pregame": 15844,
-      "distinct_dates": 52,
-      "newest_capture_day": "2026-12-22",
+      "unique_pregame": 16338,
+      "distinct_dates": 53,
+      "newest_capture_day": "2026-12-26",
       "settled": 12483,
-      "unresolved": 3361,
+      "unresolved": 3855,
       "games_with_final_outcomes": 349,
       "observed_participation_fraction": 0.787869,
       "outcomes": {
@@ -34,11 +34,11 @@
       }
     },
     "GOAL": {
-      "unique_pregame": 15844,
-      "distinct_dates": 52,
-      "newest_capture_day": "2026-12-22",
+      "unique_pregame": 16338,
+      "distinct_dates": 53,
+      "newest_capture_day": "2026-12-26",
       "settled": 12483,
-      "unresolved": 3361,
+      "unresolved": 3855,
       "games_with_final_outcomes": 349,
       "observed_participation_fraction": 0.787869,
       "outcomes": {
